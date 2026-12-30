@@ -1,0 +1,56 @@
+name: Copilot Passport demo
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Passport ${{ matrix.scenario }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scenario: present
+            expected: "true"
+          - scenario: absent
+            expected: "false"
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Remove the passport (absent scenario only)
+        if: matrix.scenario == 'absent'
+        run: rm -f .github/copilot-instructions.md
+
+      - name: Run Copilot Passport
+        id: passport
+        uses: fabrice-ls/skills-write-javascript-actions@v1.0.0
+
+      - name: Show and check the results
+        env:
+          HAS_PASSPORT: ${{ steps.passport.outputs.has-passport }}
+          JOKE: ${{ steps.passport.outputs.joke }}
+          EXPECTED: ${{ matrix.expected }}
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          printf 'has-passport: %s (expected %s)\n' "$HAS_PASSPORT" "$EXPECTED"
+          printf 'joke: %s\n' "$JOKE"
+          {
+            printf '### Passport %s\n' "$SCENARIO"
+            printf -- '- **has-passport:** `%s` (expected `%s`)\n' "$HAS_PASSPORT" "$EXPECTED"
+            printf -- '- **joke:** %s\n' "$JOKE"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$HAS_PASSPORT" != "$EXPECTED" ]; then
+            echo "::error::has-passport was '$HAS_PASSPORT', expected '$EXPECTED'"
+            exit 1
+          fi
+          if [ -z "${JOKE//[[:space:]]/}" ]; then
+            echo "::error::The joke output was empty"
+            exit 1
+          fi
