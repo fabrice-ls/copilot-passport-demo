@@ -1,8 +1,8 @@
 # Copilot Passport demo
 
 A tiny repository that tries out the
-[Copilot Passport action](https://github.com/fabrice-ls/skills-write-javascript-actions/releases/tag/v1.0.0)
-(`fabrice-ls/skills-write-javascript-actions@v1.0.0`).
+[Copilot Passport action](https://github.com/fabrice-ls/copilot-passport/releases/tag/v1.0.1)
+(`fabrice-ls/copilot-passport@v1.0.1`).
 
 ## What the action does
 
@@ -13,7 +13,7 @@ It gives back two outputs:
 
 | Output | What it means |
 |---|---|
-| `has-passport` | `true` if the passport file exists, otherwise `false` |
+| `has-passport` | `true` if the passport file is there (as a file), otherwise `false` |
 | `joke` | The dad joke |
 
 ## What this demo checks

@@ -30,7 +30,7 @@ jobs:
 
       - name: Run Copilot Passport
         id: passport
-        uses: fabrice-ls/skills-write-javascript-actions@v1.0.0
+        uses: fabrice-ls/copilot-passport@v1.0.1
 
       - name: Show and check the results
         env:
